@@ -1,0 +1,19 @@
+app-id: io.github.unrud.RecentFilter
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: recent-filter
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=wayland
+  - --filesystem=xdg-data
+  - --filesystem=home:ro
+modules:
+  - name: recent-filter
+    buildsystem: meson
+    builddir: true
+    sources:
+      - type: git
+        path: .

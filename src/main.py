@@ -36,9 +36,11 @@ class RecentFilterApplication(Adw.Application):
         self._cs = CloseStack()
         self.add_main_option('service', 0, GLib.OptionFlags.HIDDEN,
                              GLib.OptionArg.NONE, '', None)
-        self.service = gobject_log(Service(self))
         GLib.set_application_name(N_('Recent Filter'))
 
+    def do_startup(self):
+        Adw.Application.do_startup(self)
+        self.service = gobject_log(Service(self))
         self._cs.push(SignalConnection(
             self, 'shutdown', self._cs.close, no_args=True))
         create_action(self, self._cs, 'quit', self.quit, no_args=True)
